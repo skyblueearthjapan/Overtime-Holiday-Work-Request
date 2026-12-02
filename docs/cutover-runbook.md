@@ -341,7 +341,7 @@ EOF
 
 確かめ:
 - 件数・状態×種別・月×種別・分の合計が、dry-run の報告とシートの数（B-1・リハーサルの控え）と一致。進行中の数が B-1 と一致。孤児（2026-11-26 は 32）・行の無い申請（同 17）が控えと一致。
-- Settings の `TEMPLATE_SSID`＝`PROD_SPREADSHEET_ID`、`PDF_ROOT_FOLDER_ID`＝`PROD_PDF_FOLDER_ID`、`ACCUMULATION_SS_ID`＝`PROD_LEDGER_SPREADSHEET_ID`、`SOURCE_SSID`＝`MASTER_SOURCE_SPREADSHEET_ID`。`APP_URL` は GAS の `/exec` のまま（変えない）。
+- Settings の `TEMPLATE_SSID`＝`PROD_SPREADSHEET_ID`、`PDF_ROOT_FOLDER_ID`＝`PROD_PDF_FOLDER_ID`、`ACCUMULATION_SS_ID`＝`PROD_LEDGER_SPREADSHEET_ID`、`SOURCE_SSID`＝`MASTER_SOURCE_SPREADSHEET_ID`。`APP_URL` は切り替えの時点では GAS の `/exec` のまま（変えない）。**2026-12-03 にオーナーの了承で `https://overtime.lineworks-local.net/` に書き換えた**（統合業務メールのリンクのため。統合業務メールは送るたびにこのセルを読む）。
 - DB のファイルの時間帯（A-4 の `spreadsheetTimeZone`）が `DB_SHEET_TIMEZONE` と同じ（gap-5 高-2）。
 - DeptApprovers が 13 部署、`ADMIN_EMAILS` が 2 人。
 
@@ -620,7 +620,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://overtime.lineworks-local.net/he
 4. **C-4 マスタ同期を手で 1 回**: GAS エディタで `syncAllMasters` を実行し、ログの `OK` 4 行を確かめます（VPS が書いていた DB のマスタ 4 タブに、GAS の同期が今の形で書けること。gap-4 F-6）。
 5. **C-5 控えた仕事を GAS で処理する**: C-2 で控えた申請ごとに、メニューの PDF の作り直し、台帳は管理の関数で upsert（オーナーと相談）。
 6. **C-6 確かめ**: 本番 `/exec` で一覧が出て、VPS で最後に作られた申請が見えること。Sebastian の `/exec` に `ping`（B-17 のコマンド）を送り、GAS の返事（`{ok:true, pong}`）が返ること。
-7. **C-7 ポータル**: url 列を B-19 で控えた `/exec` に戻す（B-19 のコマンドの `NEW` を控えた値に、`OLD_PREFIX` を `https://overtime.lineworks-local.net` にして流す）。Settings の `APP_URL` は変えていないので何もしません。
+7. **C-7 ポータル**: url 列を B-19 で控えた `/exec` に戻す（B-19 のコマンドの `NEW` を控えた値に、`OLD_PREFIX` を `https://overtime.lineworks-local.net` にして流す）。Settings の `APP_URL`（B6）も、控えた `/exec`（`https://script.google.com/a/macros/lineworks-local.info/s/AKfycbwHnaECeni3FmmgtVzBZIM_xDMH3bw9Qx5sQMrW9J3XoRCOs_RmdyBensZX5Xta6sfIxA/exec`）に戻す（2026-12-03 に新しいアドレスへ書き換えたため。統合業務メールのリンクが GAS に戻る）。
 8. **C-8 `.env`**: 必要なら `cp -p cutover/.env.before-cutover .env`。api と worker は、次に切り替えると決めるまで止めたままにします。戻した後は VPS の DB を使いません。もう一度切り替えるときは移行（B-8 から）からやり直します。
 9. **C-9 利用者への案内**: オーナーと相談します（「オーナーへの連絡」の 5）。
 
